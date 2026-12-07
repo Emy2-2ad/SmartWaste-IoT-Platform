@@ -1,13 +1,23 @@
-
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Python environments
 .venv/
 .venv-1/
 venv/
+
+# Python cache
 __pycache__/
 *.pyc
+
+# Node.js
 node_modules/
+
+# Build files
 dist/
 build/
+
+# Logs
 *.log
