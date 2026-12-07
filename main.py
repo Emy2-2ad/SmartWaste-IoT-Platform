@@ -4,12 +4,19 @@ import time
 import threading
 import requests
 import psycopg2
+import csv
+import io
+
+from datetime import date, datetime, time as datetime_time, timedelta
+from typing import Optional, Literal
 
 from dotenv import load_dotenv
 from psycopg2.extras import RealDictCursor
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 
 # ==========================================
@@ -104,9 +111,6 @@ def determiner_etat(remplissage):
 # 6. REVERSE GEOCODING NOMINATIM
 # ==========================================
 
-# Limitation des appels à Nominatim :
-# maximum une requête par seconde.
-
 nominatim_lock = threading.Lock()
 last_nominatim_request = 0
 
@@ -151,8 +155,6 @@ def get_location(latitude, longitude):
 
         data = response.json()
         address = data.get("address", {})
-
-        # Recherche du quartier en priorité
 
         location = (
             address.get("neighbourhood")
@@ -268,9 +270,6 @@ def complete_missing_locations():
 
 def fetch_bins():
 
-    # Cette fonction ne déclenche Nominatim que
-    # pour les poubelles dont location est vide.
-
     complete_missing_locations()
 
     connection = get_db_connection()
@@ -322,7 +321,6 @@ def fetch_bins():
 
                 item = dict(row)
 
-                # Convertir les valeurs Decimal en float
                 for field in [
                     "latitude",
                     "longitude",
@@ -333,7 +331,6 @@ def fetch_bins():
                     if item[field] is not None:
                         item[field] = float(item[field])
 
-                # Recalculer l'état si nécessaire
                 if item["remplissage"] is not None:
                     item["etat"] = determiner_etat(
                         item["remplissage"]
@@ -483,6 +480,332 @@ def check_database():
             "status": "connected",
             "database": database
         }
+
+    finally:
+        connection.close()
+
+
+# ==========================================
+# 16. GESTION DES ALERTES
+# ==========================================
+
+class AlertStatusUpdate(BaseModel):
+
+    status: Literal["nouvelle", "en_cours", "resolue"]
+
+
+@app.get("/alerts")
+def get_alerts(
+    bin_id: Optional[str] = None,
+    status: Optional[Literal["nouvelle", "en_cours", "resolue"]] = None,
+    date_debut: Optional[date] = None,
+    date_fin: Optional[date] = None
+):
+
+    connection = get_db_connection()
+
+    try:
+
+        with connection.cursor(cursor_factory=RealDictCursor) as cursor:
+
+            query = """
+                SELECT id, bin_id, alert_type, message, created_at, status
+                FROM public.alerts
+                WHERE 1=1
+            """
+
+            params = []
+
+            if bin_id:
+                query += " AND bin_id = %s"
+                params.append(bin_id)
+
+            if status:
+                query += " AND status = %s"
+                params.append(status)
+
+            if date_debut:
+                query += " AND created_at >= %s"
+                params.append(
+                    datetime.combine(date_debut, datetime_time.min)
+                )
+
+            if date_fin:
+                query += " AND created_at < %s"
+                params.append(
+                    datetime.combine(
+                        date_fin + timedelta(days=1),
+                        datetime_time.min
+                    )
+                )
+
+            query += " ORDER BY created_at DESC, id DESC"
+
+            cursor.execute(query, params)
+
+            return [dict(row) for row in cursor.fetchall()]
+
+    finally:
+        connection.close()
+
+
+# ==========================================
+# 17. MODIFIER LE STATUT D'UNE ALERTE
+# ==========================================
+
+@app.patch("/alerts/{alert_id}/status")
+def update_alert_status(alert_id: int, update: AlertStatusUpdate):
+
+    connection = get_db_connection()
+
+    try:
+
+        with connection.cursor(cursor_factory=RealDictCursor) as cursor:
+
+            cursor.execute(
+                """
+                UPDATE public.alerts
+                SET status = %s
+                WHERE id = %s
+                RETURNING id, bin_id, alert_type, message, created_at, status
+                """,
+                (update.status, alert_id)
+            )
+
+            alert = cursor.fetchone()
+
+            if alert is None:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Alerte introuvable"
+                )
+
+            connection.commit()
+
+            return dict(alert)
+
+    except HTTPException:
+
+        connection.rollback()
+        raise
+
+    except psycopg2.Error as error:
+
+        connection.rollback()
+
+        print("Erreur mise à jour alerte :", error)
+
+        raise HTTPException(
+            status_code=500,
+            detail="Erreur lors de la mise à jour de l'alerte"
+        )
+
+    finally:
+        connection.close()
+
+
+# ==========================================
+# 18. HISTORIQUE DES MESURES
+# ==========================================
+
+@app.get("/history/measurements")
+def get_measurement_history(
+    bin_id: Optional[str] = None,
+    date_debut: Optional[date] = None,
+    date_fin: Optional[date] = None,
+    limit: int = Query(default=500, ge=1, le=5000),
+    offset: int = Query(default=0, ge=0)
+):
+
+    connection = get_db_connection()
+
+    try:
+
+        with connection.cursor(cursor_factory=RealDictCursor) as cursor:
+
+            query = """
+                SELECT id, bin_id, distance, remplissage, etat, created_at
+                FROM public.measurements
+                WHERE 1=1
+            """
+
+            params = []
+
+            if bin_id:
+                query += " AND bin_id = %s"
+                params.append(bin_id)
+
+            if date_debut:
+                query += " AND created_at >= %s"
+                params.append(
+                    datetime.combine(date_debut, datetime_time.min)
+                )
+
+            if date_fin:
+                query += " AND created_at < %s"
+                params.append(
+                    datetime.combine(
+                        date_fin + timedelta(days=1),
+                        datetime_time.min
+                    )
+                )
+
+            query += """
+                ORDER BY created_at DESC, id DESC
+                LIMIT %s OFFSET %s
+            """
+
+            params.extend([limit, offset])
+
+            cursor.execute(query, params)
+
+            return [dict(row) for row in cursor.fetchall()]
+
+    finally:
+        connection.close()
+
+
+# ==========================================
+# 19. HISTORIQUE DES ALERTES
+# ==========================================
+
+@app.get("/history/alerts")
+def get_alert_history(
+    bin_id: Optional[str] = None,
+    date_debut: Optional[date] = None,
+    date_fin: Optional[date] = None,
+    status: Optional[Literal["nouvelle", "en_cours", "resolue"]] = None,
+    limit: int = Query(default=500, ge=1, le=5000),
+    offset: int = Query(default=0, ge=0)
+):
+
+    connection = get_db_connection()
+
+    try:
+
+        with connection.cursor(cursor_factory=RealDictCursor) as cursor:
+
+            query = """
+                SELECT id, bin_id, alert_type, message, created_at, status
+                FROM public.alerts
+                WHERE 1=1
+            """
+
+            params = []
+
+            if bin_id:
+                query += " AND bin_id = %s"
+                params.append(bin_id)
+
+            if status:
+                query += " AND status = %s"
+                params.append(status)
+
+            if date_debut:
+                query += " AND created_at >= %s"
+                params.append(
+                    datetime.combine(date_debut, datetime_time.min)
+                )
+
+            if date_fin:
+                query += " AND created_at < %s"
+                params.append(
+                    datetime.combine(
+                        date_fin + timedelta(days=1),
+                        datetime_time.min
+                    )
+                )
+
+            query += """
+                ORDER BY created_at DESC, id DESC
+                LIMIT %s OFFSET %s
+            """
+
+            params.extend([limit, offset])
+
+            cursor.execute(query, params)
+
+            return [dict(row) for row in cursor.fetchall()]
+
+    finally:
+        connection.close()
+
+
+# ==========================================
+# 20. EXPORT CSV DE L'HISTORIQUE DES MESURES
+# ==========================================
+
+@app.get("/history/measurements/export.csv")
+def export_measurements_csv(
+    bin_id: Optional[str] = None,
+    date_debut: Optional[date] = None,
+    date_fin: Optional[date] = None
+):
+
+    connection = get_db_connection()
+
+    try:
+
+        with connection.cursor() as cursor:
+
+            query = """
+                SELECT id, bin_id, distance, remplissage, etat, created_at
+                FROM public.measurements
+                WHERE 1=1
+            """
+
+            params = []
+
+            if bin_id:
+                query += " AND bin_id = %s"
+                params.append(bin_id)
+
+            if date_debut:
+                query += " AND created_at >= %s"
+                params.append(
+                    datetime.combine(date_debut, datetime_time.min)
+                )
+
+            if date_fin:
+                query += " AND created_at < %s"
+                params.append(
+                    datetime.combine(
+                        date_fin + timedelta(days=1),
+                        datetime_time.min
+                    )
+                )
+
+            query += " ORDER BY created_at DESC, id DESC"
+
+            cursor.execute(query, params)
+
+            rows = cursor.fetchall()
+
+        output = io.StringIO()
+
+        writer = csv.writer(output)
+
+        writer.writerow([
+            "id",
+            "bin_id",
+            "distance",
+            "remplissage",
+            "etat",
+            "created_at"
+        ])
+
+        writer.writerows(rows)
+
+        output.seek(0)
+
+        return StreamingResponse(
+            iter([output.getvalue()]),
+            media_type="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition":
+                    "attachment; filename=smartwaste_measurements.csv"
+            }
+        )
 
     finally:
         connection.close()

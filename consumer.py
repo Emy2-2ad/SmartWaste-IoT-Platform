@@ -23,10 +23,7 @@ RABBITMQ_USER = os.getenv("RABBITMQ_USER")
 RABBITMQ_PASSWORD = os.getenv("RABBITMQ_PASSWORD")
 RABBITMQ_VHOST = os.getenv("RABBITMQ_VHOST", "/")
 
-QUEUE_NAME = os.getenv(
-    "RABBITMQ_QUEUE",
-    "bin_measurements"
-)
+QUEUE_NAME = os.getenv("RABBITMQ_QUEUE", "bin_measurements")
 
 # ==========================================
 # 3. CONFIGURATION POSTGRESQL
@@ -58,7 +55,7 @@ def classify_bin(fill_level):
 
 
 # ==========================================
-# 5. DETECTION DES ALERTES INTELLIGENTES
+# 5. DETECTION DES ALERTES
 # ==========================================
 
 def detect_alert(fill_level):
@@ -66,13 +63,13 @@ def detect_alert(fill_level):
     if fill_level >= 90:
         return (
             "FULL",
-            f"La poubelle est presque pleine ({fill_level}%)."
+            f"La poubelle est pleine ({fill_level:.2f}%)."
         )
 
     elif fill_level >= 80:
         return (
             "ATTENTION",
-            f"La poubelle dépasse le seuil de 80% ({fill_level}%)."
+            f"La poubelle dépasse le seuil de 80% ({fill_level:.2f}%)."
         )
 
     return None
@@ -96,8 +93,11 @@ def validate_data(data):
     if not isinstance(data["id"], str) or not data["id"].strip():
         raise ValueError("Identifiant de poubelle invalide")
 
-    distance = float(data["distance"])
-    fill_level = float(data["remplissage"])
+    try:
+        distance = float(data["distance"])
+        fill_level = float(data["remplissage"])
+    except (TypeError, ValueError):
+        raise ValueError("Distance et remplissage doivent être numériques")
 
     if not math.isfinite(distance) or distance < 0:
         raise ValueError("Distance invalide")
@@ -109,7 +109,7 @@ def validate_data(data):
 
 
 # ==========================================
-# 7. ENREGISTREMENT DES MESURES ET ALERTES
+# 7. ENREGISTREMENT MESURES ET ALERTES
 # ==========================================
 
 def save_measurement(bin_id, distance, fill_level, status):
@@ -119,54 +119,94 @@ def save_measurement(bin_id, distance, fill_level, status):
     try:
 
         conn = psycopg2.connect(**DB_CONFIG)
-        cursor = conn.cursor()
 
-        # Enregistrement de la mesure
-        query_measurement = """
-            INSERT INTO public.measurements
-            (bin_id, distance, remplissage, etat, created_at)
-            VALUES (%s, %s, %s, %s, NOW())
-        """
+        with conn.cursor() as cursor:
 
-        cursor.execute(
-            query_measurement,
-            (bin_id, distance, fill_level, status)
-        )
-
-        print("Mesure enregistrée avec succès.")
-
-        # Détection d'une alerte
-        alert = detect_alert(fill_level)
-
-        if alert is not None:
-
-            alert_type, message = alert
-
-            query_alert = """
-                INSERT INTO public.alerts
-                (bin_id, alert_type, message)
-                VALUES (%s, %s, %s)
-            """
-
+            # Enregistrement de la mesure
             cursor.execute(
-                query_alert,
-                (bin_id, alert_type, message)
+                """
+                INSERT INTO public.measurements
+                (bin_id, distance, remplissage, etat, created_at)
+                VALUES (%s, %s, %s, %s, NOW())
+                """,
+                (bin_id, distance, fill_level, status)
             )
 
-            print("\nALERTE DETECTEE !")
-            print("Type :", alert_type)
-            print("Message :", message)
+            print("Mesure enregistrée avec succès.")
 
-        else:
+            # Détection d'une alerte
+            alert = detect_alert(fill_level)
 
-            print("Aucune alerte : niveau normal.")
+            if alert is None:
 
-        # Validation des deux opérations
+                print("Aucune alerte : niveau normal.")
+
+            else:
+
+                alert_type, message = alert
+
+                # Recherche d'une alerte non résolue
+                cursor.execute(
+                    """
+                    SELECT id, alert_type
+                    FROM public.alerts
+                    WHERE bin_id = %s
+                    AND status IN ('nouvelle', 'en_cours')
+                    ORDER BY created_at DESC, id DESC
+                    LIMIT 1
+                    FOR UPDATE
+                    """,
+                    (bin_id,)
+                )
+
+                existing_alert = cursor.fetchone()
+
+                if existing_alert:
+
+                    alert_id, old_type = existing_alert
+
+                    if old_type != alert_type:
+
+                        cursor.execute(
+                            """
+                            UPDATE public.alerts
+                            SET alert_type = %s,
+                                message = %s
+                            WHERE id = %s
+                            """,
+                            (alert_type, message, alert_id)
+                        )
+
+                        print("Alerte mise à jour :", alert_id)
+
+                    else:
+
+                        print("Alerte déjà existante :", alert_id)
+
+                else:
+
+                    # Création d'une nouvelle alerte
+                    cursor.execute(
+                        """
+                        INSERT INTO public.alerts
+                        (bin_id, alert_type, message, status)
+                        VALUES (%s, %s, %s, 'nouvelle')
+                        RETURNING id
+                        """,
+                        (bin_id, alert_type, message)
+                    )
+
+                    alert_id = cursor.fetchone()[0]
+
+                    print("\nNOUVELLE ALERTE CREEE !")
+                    print("ID :", alert_id)
+                    print("Type :", alert_type)
+                    print("Statut : nouvelle")
+                    print("Message :", message)
+
         conn.commit()
 
         print("Enregistrement PostgreSQL : SUCCESS")
-
-        cursor.close()
 
     except Exception:
 
@@ -206,14 +246,13 @@ def process_message(ch, method, properties, body):
         # Classification
         status = classify_bin(fill_level)
 
-        # Affichage
         print("\nIDENTIFIANT :", bin_id)
         print("DISTANCE :", distance, "cm")
         print("REMPLISSAGE :", round(fill_level, 2), "%")
         print("ANCIEN ETAT ESP32 :", data.get("etat", "Non fourni"))
         print("NOUVEL ETAT BACKEND :", status)
 
-        # Enregistrement mesure + alerte
+        # Enregistrement mesure + gestion alerte
         save_measurement(
             bin_id,
             distance,
@@ -300,9 +339,8 @@ try:
     print("ATTENTION : 80 % à < 90 %")
     print("PLEINE    : >= 90 %")
 
-    print("\nSysteme d'alertes intelligentes active !")
-    print("ATTENTION : >= 80 %")
-    print("FULL      : >= 90 %")
+    print("\nGestion des alertes :")
+    print("Nouvelle / En cours / Résolue")
 
     print("\nEn attente des mesures SmartWaste...\n")
 
