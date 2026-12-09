@@ -6,6 +6,7 @@ import math
 import psycopg2
 
 from dotenv import load_dotenv
+from psycopg2 import errorcodes
 
 # ==========================================
 # 1. CHARGEMENT DU FICHIER .ENV
@@ -97,7 +98,9 @@ def validate_data(data):
         distance = float(data["distance"])
         fill_level = float(data["remplissage"])
     except (TypeError, ValueError):
-        raise ValueError("Distance et remplissage doivent être numériques")
+        raise ValueError(
+            "Distance et remplissage doivent être numériques"
+        )
 
     if not math.isfinite(distance) or distance < 0:
         raise ValueError("Distance invalide")
@@ -121,6 +124,21 @@ def save_measurement(bin_id, distance, fill_level, status):
         conn = psycopg2.connect(**DB_CONFIG)
 
         with conn.cursor() as cursor:
+
+            # Vérifier que la poubelle existe
+            cursor.execute(
+                """
+                SELECT 1
+                FROM public.bins
+                WHERE id = %s
+                """,
+                (bin_id,)
+            )
+
+            if cursor.fetchone() is None:
+                raise ValueError(
+                    f"Poubelle inexistante dans la base : {bin_id}"
+                )
 
             # Enregistrement de la mesure
             cursor.execute(
@@ -279,16 +297,27 @@ def process_message(ch, method, properties, body):
         print("\nMESURE REJETEE")
         print("Raison :", error)
 
+        # Rejeter définitivement les données invalides
         ch.basic_reject(
             delivery_tag=method.delivery_tag,
             requeue=False
+        )
+
+    except psycopg2.Error as error:
+
+        print("\nERREUR POSTGRESQL :", error)
+
+        # Réessayer en cas d'erreur PostgreSQL
+        ch.basic_nack(
+            delivery_tag=method.delivery_tag,
+            requeue=True
         )
 
     except Exception as error:
 
         print("\nERREUR DE TRAITEMENT :", error)
 
-        # Réessayer si PostgreSQL est indisponible
+        # Réessayer pour les autres erreurs
         ch.basic_nack(
             delivery_tag=method.delivery_tag,
             requeue=True

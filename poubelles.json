@@ -1,0 +1,1002 @@
+[
+    {
+        "id": "BIN_001",
+        "latitude": 30.516359,
+        "longitude": -9.702695,
+        "remplissage": 80.44,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 19.56,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_002",
+        "latitude": 30.371876,
+        "longitude": -9.555348,
+        "remplissage": 42.84,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 57.16,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_003",
+        "latitude": 30.403927,
+        "longitude": -9.747793,
+        "remplissage": 39.87,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 60.13,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_004",
+        "latitude": 30.390177,
+        "longitude": -9.585042,
+        "remplissage": 55.53,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 44.47,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_005",
+        "latitude": 30.497947,
+        "longitude": -9.747665,
+        "remplissage": 44.5,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 55.5,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_006",
+        "latitude": 30.403959,
+        "longitude": -9.67802,
+        "remplissage": 76.31,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 23.69,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_007",
+        "latitude": 30.547197,
+        "longitude": -9.604725,
+        "remplissage": 46.04,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 53.96,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_008",
+        "latitude": 30.549581,
+        "longitude": -9.729431,
+        "remplissage": 93.87,
+        "etat": "PLEINE",
+        "statut_alerte": "Nouvelle",
+        "distance": 6.13,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_009",
+        "latitude": 30.435967,
+        "longitude": -9.585159,
+        "remplissage": 28.24,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 71.76,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_010",
+        "latitude": 30.422404,
+        "longitude": -9.692834,
+        "remplissage": 51.57,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 48.43,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_011",
+        "latitude": 30.464347,
+        "longitude": -9.749702,
+        "remplissage": 68.39,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 31.61,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_012",
+        "latitude": 30.549001,
+        "longitude": -9.585313,
+        "remplissage": 44.22,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 55.78,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_013",
+        "latitude": 30.376448,
+        "longitude": -9.619556,
+        "remplissage": 35.27,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 64.73,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_014",
+        "latitude": 30.538154,
+        "longitude": -9.73264,
+        "remplissage": 51.84,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 48.16,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_015",
+        "latitude": 30.385039,
+        "longitude": -9.65203,
+        "remplissage": 27.62,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 72.38,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_016",
+        "latitude": 30.533178,
+        "longitude": -9.591132,
+        "remplissage": 67.75,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 32.25,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_017",
+        "latitude": 30.415808,
+        "longitude": -9.574689,
+        "remplissage": 71.96,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 28.04,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_018",
+        "latitude": 30.400852,
+        "longitude": -9.636122,
+        "remplissage": 96.52,
+        "etat": "PLEINE",
+        "statut_alerte": "Nouvelle",
+        "distance": 3.48,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_019",
+        "latitude": 30.437233,
+        "longitude": -9.663665,
+        "remplissage": 36.83,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 63.17,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_020",
+        "latitude": 30.412079,
+        "longitude": -9.740964,
+        "remplissage": 41.08,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 58.92,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_021",
+        "latitude": 30.542287,
+        "longitude": -9.721365,
+        "remplissage": 87.96,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 12.04,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_022",
+        "latitude": 30.405351,
+        "longitude": -9.604518,
+        "remplissage": 79.77,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 20.23,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_023",
+        "latitude": 30.461046,
+        "longitude": -9.656324,
+        "remplissage": 73.86,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 26.14,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_024",
+        "latitude": 30.539077,
+        "longitude": -9.680307,
+        "remplissage": 33.18,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 66.82,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_025",
+        "latitude": 30.46756,
+        "longitude": -9.718156,
+        "remplissage": 28.16,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 71.84,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_026",
+        "latitude": 30.39053,
+        "longitude": -9.630539,
+        "remplissage": 40.89,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 59.11,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_027",
+        "latitude": 30.355301,
+        "longitude": -9.617984,
+        "remplissage": 32.39,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 67.61,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_028",
+        "latitude": 30.445742,
+        "longitude": -9.696956,
+        "remplissage": 26.01,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 73.99,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_029",
+        "latitude": 30.441975,
+        "longitude": -9.601179,
+        "remplissage": 50.71,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 49.29,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_030",
+        "latitude": 30.420111,
+        "longitude": -9.598485,
+        "remplissage": 48.22,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 51.78,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_031",
+        "latitude": 30.467914,
+        "longitude": -9.707813,
+        "remplissage": 50.59,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 49.41,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_032",
+        "latitude": 30.542742,
+        "longitude": -9.620766,
+        "remplissage": 55.96,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 44.04,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_033",
+        "latitude": 30.487795,
+        "longitude": -9.685433,
+        "remplissage": 36.2,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 63.8,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_034",
+        "latitude": 30.374312,
+        "longitude": -9.69251,
+        "remplissage": 64.54,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 35.46,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_035",
+        "latitude": 30.505261,
+        "longitude": -9.662351,
+        "remplissage": 52.76,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 47.24,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_036",
+        "latitude": 30.472562,
+        "longitude": -9.63761,
+        "remplissage": 69.55,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 30.45,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_037",
+        "latitude": 30.48808,
+        "longitude": -9.733303,
+        "remplissage": 42.61,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 57.39,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_038",
+        "latitude": 30.374649,
+        "longitude": -9.575747,
+        "remplissage": 37.03,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 62.97,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_039",
+        "latitude": 30.356615,
+        "longitude": -9.676852,
+        "remplissage": 65.1,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 34.9,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_040",
+        "latitude": 30.38375,
+        "longitude": -9.667758,
+        "remplissage": 96.44,
+        "etat": "PLEINE",
+        "statut_alerte": "Nouvelle",
+        "distance": 3.56,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_041",
+        "latitude": 30.469634,
+        "longitude": -9.618244,
+        "remplissage": 44.46,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 55.54,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_042",
+        "latitude": 30.449147,
+        "longitude": -9.564426,
+        "remplissage": 37.59,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 62.41,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_043",
+        "latitude": 30.417518,
+        "longitude": -9.616584,
+        "remplissage": 33.12,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 66.88,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_044",
+        "latitude": 30.462842,
+        "longitude": -9.589949,
+        "remplissage": 24.09,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 75.91,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_045",
+        "latitude": 30.479186,
+        "longitude": -9.580448,
+        "remplissage": 25.51,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 74.49,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_046",
+        "latitude": 30.42437,
+        "longitude": -9.678615,
+        "remplissage": 73.98,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 26.02,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_047",
+        "latitude": 30.51593,
+        "longitude": -9.716469,
+        "remplissage": 81.92,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 18.08,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_048",
+        "latitude": 30.542123,
+        "longitude": -9.615621,
+        "remplissage": 87.89,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 12.11,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_049",
+        "latitude": 30.393865,
+        "longitude": -9.691808,
+        "remplissage": 84.14,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 15.86,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_050",
+        "latitude": 30.481727,
+        "longitude": -9.557324,
+        "remplissage": 84.68,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 15.32,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_051",
+        "latitude": 30.366222,
+        "longitude": -9.597174,
+        "remplissage": 89.06,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 10.94,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_052",
+        "latitude": 30.463412,
+        "longitude": -9.644712,
+        "remplissage": 76.34,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 23.66,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_053",
+        "latitude": 30.380015,
+        "longitude": -9.554686,
+        "remplissage": 41.1,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 58.9,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_054",
+        "latitude": 30.40978,
+        "longitude": -9.636429,
+        "remplissage": 28.26,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 71.74,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_055",
+        "latitude": 30.386691,
+        "longitude": -9.580909,
+        "remplissage": 45.01,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 54.99,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_056",
+        "latitude": 30.463748,
+        "longitude": -9.73211,
+        "remplissage": 79.85,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 20.15,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_057",
+        "latitude": 30.516578,
+        "longitude": -9.563394,
+        "remplissage": 57.25,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 42.75,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_058",
+        "latitude": 30.432504,
+        "longitude": -9.582818,
+        "remplissage": 85.48,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 14.52,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_059",
+        "latitude": 30.516357,
+        "longitude": -9.617391,
+        "remplissage": 40.86,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 59.14,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_060",
+        "latitude": 30.374431,
+        "longitude": -9.66621,
+        "remplissage": 51.19,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 48.81,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_061",
+        "latitude": 30.472862,
+        "longitude": -9.599087,
+        "remplissage": 59.82,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 40.18,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_062",
+        "latitude": 30.545667,
+        "longitude": -9.725677,
+        "remplissage": 75.65,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 24.35,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_063",
+        "latitude": 30.50163,
+        "longitude": -9.703954,
+        "remplissage": 87.85,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 12.15,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_064",
+        "latitude": 30.543476,
+        "longitude": -9.681806,
+        "remplissage": 76.8,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 23.2,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_065",
+        "latitude": 30.4403,
+        "longitude": -9.691538,
+        "remplissage": 54.84,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 45.16,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_066",
+        "latitude": 30.394313,
+        "longitude": -9.705731,
+        "remplissage": 83.23,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 16.77,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_067",
+        "latitude": 30.368394,
+        "longitude": -9.571365,
+        "remplissage": 78.96,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 21.04,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_068",
+        "latitude": 30.443982,
+        "longitude": -9.742084,
+        "remplissage": 32.68,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 67.32,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_069",
+        "latitude": 30.356566,
+        "longitude": -9.592107,
+        "remplissage": 86.6,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 13.4,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_070",
+        "latitude": 30.351642,
+        "longitude": -9.660261,
+        "remplissage": 24.21,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 75.79,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_071",
+        "latitude": 30.362732,
+        "longitude": -9.677858,
+        "remplissage": 33.73,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 66.27,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_072",
+        "latitude": 30.416717,
+        "longitude": -9.553301,
+        "remplissage": 56.72,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 43.28,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_073",
+        "latitude": 30.421435,
+        "longitude": -9.69388,
+        "remplissage": 37.42,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 62.58,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_074",
+        "latitude": 30.448951,
+        "longitude": -9.640341,
+        "remplissage": 51.63,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 48.37,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_075",
+        "latitude": 30.494398,
+        "longitude": -9.583075,
+        "remplissage": 53.47,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 46.53,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_076",
+        "latitude": 30.470606,
+        "longitude": -9.603204,
+        "remplissage": 54.88,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 45.12,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_077",
+        "latitude": 30.472775,
+        "longitude": -9.678058,
+        "remplissage": 88.06,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 11.94,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_078",
+        "latitude": 30.350751,
+        "longitude": -9.650547,
+        "remplissage": 61.5,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 38.5,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_079",
+        "latitude": 30.524737,
+        "longitude": -9.658377,
+        "remplissage": 55.47,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 44.53,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_080",
+        "latitude": 30.39412,
+        "longitude": -9.579716,
+        "remplissage": 55.07,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 44.93,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_081",
+        "latitude": 30.445931,
+        "longitude": -9.724408,
+        "remplissage": 88.81,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 11.19,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_082",
+        "latitude": 30.379141,
+        "longitude": -9.655803,
+        "remplissage": 46.68,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 53.32,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_083",
+        "latitude": 30.521759,
+        "longitude": -9.691677,
+        "remplissage": 80.43,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 19.57,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_084",
+        "latitude": 30.386233,
+        "longitude": -9.743144,
+        "remplissage": 98.51,
+        "etat": "PLEINE",
+        "statut_alerte": "Nouvelle",
+        "distance": 1.49,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_085",
+        "latitude": 30.541767,
+        "longitude": -9.667382,
+        "remplissage": 95.05,
+        "etat": "PLEINE",
+        "statut_alerte": "Nouvelle",
+        "distance": 4.95,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_086",
+        "latitude": 30.521598,
+        "longitude": -9.697969,
+        "remplissage": 87.66,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 12.34,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_087",
+        "latitude": 30.36311,
+        "longitude": -9.69284,
+        "remplissage": 32.99,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 67.01,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_088",
+        "latitude": 30.362944,
+        "longitude": -9.69958,
+        "remplissage": 76.85,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 23.15,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_089",
+        "latitude": 30.410357,
+        "longitude": -9.725859,
+        "remplissage": 93.73,
+        "etat": "PLEINE",
+        "statut_alerte": "Nouvelle",
+        "distance": 6.27,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_090",
+        "latitude": 30.417836,
+        "longitude": -9.724554,
+        "remplissage": 45.29,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 54.71,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_091",
+        "latitude": 30.517219,
+        "longitude": -9.57401,
+        "remplissage": 74.45,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 25.55,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_092",
+        "latitude": 30.371141,
+        "longitude": -9.650924,
+        "remplissage": 81.26,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 18.74,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_093",
+        "latitude": 30.488411,
+        "longitude": -9.592571,
+        "remplissage": 24.95,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 75.05,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_094",
+        "latitude": 30.535593,
+        "longitude": -9.600152,
+        "remplissage": 91.96,
+        "etat": "PLEINE",
+        "statut_alerte": "Nouvelle",
+        "distance": 8.04,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_095",
+        "latitude": 30.516171,
+        "longitude": -9.574731,
+        "remplissage": 46.77,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 53.23,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_096",
+        "latitude": 30.542111,
+        "longitude": -9.584554,
+        "remplissage": 56.44,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 43.56,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_097",
+        "latitude": 30.509066,
+        "longitude": -9.597834,
+        "remplissage": 42.37,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 57.63,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_098",
+        "latitude": 30.547564,
+        "longitude": -9.574437,
+        "remplissage": 95.65,
+        "etat": "PLEINE",
+        "statut_alerte": "Nouvelle",
+        "distance": 4.35,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_099",
+        "latitude": 30.485174,
+        "longitude": -9.665573,
+        "remplissage": 86.76,
+        "etat": "ATTENTION",
+        "statut_alerte": "Nouvelle",
+        "distance": 13.24,
+        "date_mesure": "2026-12-08T23:49:51"
+    },
+    {
+        "id": "BIN_100",
+        "latitude": 30.400927,
+        "longitude": -9.729703,
+        "remplissage": 61.21,
+        "etat": "NORMAL",
+        "statut_alerte": null,
+        "distance": 38.79,
+        "date_mesure": "2026-12-08T23:49:51"
+    }
+]

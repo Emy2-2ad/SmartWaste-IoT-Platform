@@ -9,7 +9,8 @@ export async function fetchAlerts() {
     : data.alerts ?? data.items ?? [];
 
   return alerts.map(alert => {
-    const match = alert.message?.match(/(\d+(?:\.\d+)?)%/);
+    // Récupérer le pourcentage réel entre parenthèses
+    const match = alert.message?.match(/\((\d+(?:\.\d+)?)%\)/);
     const fill = match ? Number(match[1]) : null;
 
     return {
